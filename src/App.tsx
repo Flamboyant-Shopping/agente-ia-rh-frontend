@@ -3,7 +3,7 @@ import { AppLayout } from './layout/AppLayout'
 import { ApiHealthProvider } from './api/ApiHealthProvider'
 import { SimuladorProvider } from './simulador/SimuladorContext'
 import NaoEncontrada from './pages/NaoEncontrada'
-import { telas } from './routes'
+import { adminScreens, telas } from './routes'
 
 function App() {
   return (
@@ -12,7 +12,7 @@ function App() {
         <BrowserRouter>
           <Routes>
             <Route element={<AppLayout />}>
-              {telas.map(({ path, componente: Componente }) => (
+              {[...telas, ...adminScreens].map(({ path, componente: Componente }) => (
                 <Route key={path} path={path} element={<Componente />} />
               ))}
               <Route path="*" element={<NaoEncontrada />} />

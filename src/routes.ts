@@ -10,6 +10,8 @@ import Base from './pages/Base'
 import Governanca from './pages/Governanca'
 import Custos from './pages/Custos'
 import ProximosPassos from './pages/ProximosPassos'
+import MonitoringPage from './features/monitoring/MonitoringPage'
+import { monitoring } from './content/monitoring'
 
 export interface Tela {
   path: string
@@ -30,4 +32,9 @@ export const telas: Tela[] = [
   { path: '/governanca', titulo: 'Governança', componente: Governanca },
   { path: '/custos', titulo: 'Custos', componente: Custos },
   { path: '/proximos-passos', titulo: 'Próximos passos', componente: ProximosPassos },
+]
+
+// Telas de uso do RH: entram no menu, mas ficam fora da paginação da apresentação
+export const adminScreens: Tela[] = [
+  { path: '/monitoring', titulo: monitoring.menuTitle, componente: MonitoringPage },
 ]
