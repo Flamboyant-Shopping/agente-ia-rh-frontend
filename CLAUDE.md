@@ -16,7 +16,8 @@ Este repositório é o **front-end React** (Vite + TypeScript + React Router). E
 
 ## Mapa do código
 
-- `src/routes.ts`: lista das páginas (caminho, título, componente) usada pelo menu e pela paginação.
+- `src/routes.ts`: lista das páginas (caminho, título, componente) usada pelo menu e pela paginação; `adminScreens` guarda as telas do RH, que entram no menu mas ficam fora da paginação.
+- `src/features/monitoring/`: painel de acompanhamento do RH em `/monitoring` (indicadores de `/api/health`, lacunas e alertas, atualizados a cada 15 s). `api.ts` é o único ponto que conhece as rotas e os campos em português da API e converte para os tipos em inglês (`types.ts`); textos em `src/content/monitoring.ts`.
 - `src/pages/`: uma tela por arquivo (Visão geral, Produto, Fases, Jornada, Arquitetura, Segurança, Atendente, Base, Governança, Custos, Próximos passos). Só montam o visual.
 - `src/content/`: todo o texto das telas, um `.ts` tipado por tela; `interface.ts` guarda textos comuns (topo, rodapé, celular).
 - `src/components/`: peças visuais reutilizáveis, cada uma com seu `.module.css`. Destaques:
@@ -59,6 +60,8 @@ Este repositório é o **front-end React** (Vite + TypeScript + React Router). E
 ## Regras de código
 
 - TypeScript strict.
+- Código novo (pastas, arquivos, componentes, funções, tipos, classes CSS e URLs) em inglês; textos da tela e comentários em português. O código antigo segue em português até ser migrado.
+- O menu do topo vira botão "Menu" abaixo de 1440px (com o item Acompanhamento, a linha não cabe em 1280px).
 - Textos fora do JSX: no front, em `src/content/`; no back, em `mensagens.ts`.
 - Nunca expor CPF, data de nascimento ou a chave da API (nem em logs, telas ou testes).
 - Testes sem rede.

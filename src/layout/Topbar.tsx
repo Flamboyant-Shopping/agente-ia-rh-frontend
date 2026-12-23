@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { telas } from '../routes'
+import { adminScreens, telas } from '../routes'
 import { topo } from '../content/interface'
 import { useApiHealth } from '../hooks/useApiHealth'
 import styles from './Topbar.module.css'
@@ -68,6 +68,19 @@ export function Topbar() {
           <ul className={styles.lista}>
             {telas.map((tela) => (
               <li key={tela.path}>
+                <NavLink
+                  to={tela.path}
+                  end
+                  onClick={() => setAbertoEm(null)}
+                  className={({ isActive }) => `${styles.link} ${isActive ? styles.ativo : ''}`}
+                >
+                  {tela.titulo}
+                </NavLink>
+              </li>
+            ))}
+            {/* Telas do RH, separadas das telas da apresentação */}
+            {adminScreens.map((tela, i) => (
+              <li key={tela.path} className={i === 0 ? styles.separador : undefined}>
                 <NavLink
                   to={tela.path}
                   end

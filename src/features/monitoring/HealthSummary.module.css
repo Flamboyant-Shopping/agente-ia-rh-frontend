@@ -1,0 +1,154 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+}
+
+.indicator {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: var(--space-5);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: var(--color-paper);
+}
+
+.label {
+  margin: 0;
+  font-size: var(--text-small);
+  font-weight: var(--weight-semibold);
+  color: var(--color-muted);
+}
+
+.value {
+  margin: 0;
+  font-size: var(--text-h3);
+  font-weight: var(--weight-bold);
+  line-height: 1.3;
+  color: var(--color-ink-strong);
+  overflow-wrap: anywhere;
+}
+
+.model {
+  font-size: var(--text-body);
+}
+
+.apiStatus {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+  border-radius: var(--radius-pill);
+}
+
+.dotOk {
+  background: var(--color-green);
+}
+
+.dotOff {
+  background: var(--color-red);
+}
+
+.usage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.bar {
+  display: block;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--color-line);
+  overflow: hidden;
+}
+
+.barFill {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--color-wine);
+}
+
+.percent {
+  font-size: var(--text-small);
+  font-weight: var(--weight-medium);
+  color: var(--color-muted);
+}
+
+/* Destaque acima de 80% do orçamento */
+.warning {
+  border-color: var(--color-amber);
+  background: color-mix(in srgb, var(--color-amber) 8%, var(--color-paper));
+}
+
+.warning .value,
+.warning .percent {
+  color: var(--color-amber);
+}
+
+.warning .barFill {
+  background: var(--color-amber);
+}
+
+/* Orçamento esgotado */
+.exceeded {
+  border-color: var(--color-red);
+  background: color-mix(in srgb, var(--color-red) 6%, var(--color-paper));
+}
+
+.exceeded .value,
+.exceeded .percent {
+  color: var(--color-red);
+}
+
+.exceeded .barFill {
+  background: var(--color-red);
+}
+
+.notice {
+  margin: var(--space-4) 0 0;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid;
+  border-radius: var(--radius-sm);
+  font-weight: var(--weight-semibold);
+}
+
+.notice.warning {
+  color: var(--color-amber);
+}
+
+.notice.exceeded {
+  color: var(--color-red);
+}
+
+.error {
+  margin: 0 0 var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-red);
+  border-radius: var(--radius-sm);
+  background: var(--color-paper);
+  color: var(--color-red);
+  font-weight: var(--weight-medium);
+}
+
+@media (max-width: 959px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 479px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
