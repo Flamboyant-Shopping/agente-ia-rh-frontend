@@ -41,7 +41,7 @@ Este repositório é o **front-end React** (Vite + TypeScript + React Router). E
 - Esteira de 8 camadas para cada mensagem.
 - IA só na camada 7 (Claude Haiku 5.5); as outras camadas são regras e respostas aprovadas.
 - Personalização por filtro de perfil antes da IA: a IA só vê o que vale para aquele colaborador.
-- Sem banco de dados.
+- Banco de dados só no back-end, no mesmo Docker Compose da API; o front nunca acessa o banco direto.
 - Identificação por telefone + data de nascimento + 3 primeiros dígitos do CPF. Depois de 3 confirmações erradas, o back-end bloqueia o perfil (no produto, o telefone) por 30 minutos em todas as sessões; reiniciar a conversa no simulador não libera. Na demonstração, `POST /api/chat/desbloquear { perfilId }` libera; no produto, quem libera é o RH.
 - Atendente humano atende pelo próprio WhatsApp.
 - Uma única mensagem por resposta (cada balão custa no WhatsApp).
@@ -79,6 +79,12 @@ cd ../agente-ia-rh-backend && npm run dev   # API em http://localhost:3333
 ```
 
 Sem o back-end, o site abre e o simulador mostra o aviso de API fora do ar.
+
+## Docker
+
+- O `docker-compose.yml` fica no repositório `agente-ia-rh-backend` e sobe o front, a API e o banco juntos.
+- Nunca usar, sugerir nem documentar `docker compose down -v` ou `docker volume rm`: esses comandos apagam o banco de dados. Para parar o sistema, usar só `docker compose down`.
+- As pendências do banco (reconexão da API e usuário com menos permissões) são tratadas no back e estão no CLAUDE.md dele.
 
 ## Testar e verificar
 
