@@ -6,7 +6,7 @@ Feito com React 19, Vite 8 e TypeScript. A API fica em outro repositório (`agen
 
 ## Pré-requisitos
 
-- Node 20 ou superior
+- Node 24 ou superior
 - O repositório `agente-ia-rh-backend` instalado, com o `.env` configurado (veja o README dele). Sem a chave da Anthropic, a camada 7 funciona no modo roteirizado e o resto da demonstração não muda.
 
 ## Como rodar junto com o back-end
