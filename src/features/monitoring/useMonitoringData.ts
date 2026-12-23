@@ -42,35 +42,37 @@ export function useMonitoringData(): MonitoringData {
   const [isRefreshing, setIsRefreshing] = useState(true)
   const controllerRef = useRef<AbortController | null>(null)
 
-  // Nenhum estado muda antes da primeira espera: pode ser chamada direto no efeito
-  const load = useCallback(async () => {
+  // O estado só muda no callback da resposta: pode ser chamada direto no efeito
+  const load = useCallback(() => {
     // Uma leitura nova cancela a anterior que ainda estiver em andamento
     controllerRef.current?.abort()
     const controller = new AbortController()
     controllerRef.current = controller
 
-    const [healthResult, gapsResult, alertsResult] = await Promise.allSettled([
+    void Promise.allSettled([
       fetchHealth(controller.signal),
       fetchGaps(controller.signal),
       fetchAlerts(controller.signal),
-    ])
-    if (controller.signal.aborted) return
+    ]).then(([healthResult, gapsResult, alertsResult]) => {
+      // Tela fechada ou leitura substituída por outra: descarta a resposta
+      if (controller.signal.aborted) return
 
-    setHealth((previous) => settle(previous, healthResult))
-    setGaps((previous) => settle(previous, gapsResult))
-    setAlerts((previous) => settle(previous, alertsResult))
-    setLastUpdatedAt(new Date())
-    setIsRefreshing(false)
-    controllerRef.current = null
+      setHealth((previous) => settle(previous, healthResult))
+      setGaps((previous) => settle(previous, gapsResult))
+      setAlerts((previous) => settle(previous, alertsResult))
+      setLastUpdatedAt(new Date())
+      setIsRefreshing(false)
+      controllerRef.current = null
+    })
   }, [])
 
   const refresh = useCallback(() => {
     setIsRefreshing(true)
-    void load()
+    load()
   }, [load])
 
   useEffect(() => {
-    void load()
+    load()
     const interval = window.setInterval(refresh, REFRESH_INTERVAL_MS)
     return () => {
       window.clearInterval(interval)

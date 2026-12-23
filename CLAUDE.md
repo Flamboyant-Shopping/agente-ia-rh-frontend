@@ -32,6 +32,7 @@ Este repositório é o **front-end React** (Vite + TypeScript + React Router). E
 - `src/lib/custos.ts`: cálculo de custos (com teste em `custos.test.ts`).
 - `src/layout/`: topo, rodapé, paginação e moldura das páginas.
 - `src/styles/`: `tokens.css` (cores, fonte Poppins, espaçamentos) e `global.css`.
+- `Dockerfile` e `nginx/default.conf`: imagem de produção (build com Node 24, nginx na porta 8080), com `/api` encaminhado para `http://agente-rh-api:3333`. A CSP só aceita recursos do próprio front; a Poppins vem do pacote `@fontsource/poppins`.
 - `docs/roteiro-demonstracao.md`: roteiro para apresentar a demonstração.
 - `referencia/`: imagens de inspiração visual; não entram no código nem no commit.
 

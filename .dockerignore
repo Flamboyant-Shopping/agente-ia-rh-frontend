@@ -1,0 +1,10 @@
+# Variáveis de ambiente nunca entram na imagem
+**/.env
+**/.env.*
+!.env.example
+
+.git
+.claude
+node_modules
+dist
+coverage
