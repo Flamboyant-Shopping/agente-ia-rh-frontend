@@ -80,6 +80,12 @@ cd ../agente-ia-rh-backend && npm run dev   # API em http://localhost:3333
 
 Sem o back-end, o site abre e o simulador mostra o aviso de API fora do ar.
 
+## Docker
+
+- O `docker-compose.yml` fica no repositório `agente-ia-rh-backend` e sobe o front, a API e o banco juntos.
+- Nunca usar, sugerir nem documentar `docker compose down -v` ou `docker volume rm`: esses comandos apagam o banco de dados. Para parar o sistema, usar só `docker compose down`.
+- As pendências do banco (reconexão da API e usuário com menos permissões) são tratadas no back e estão no CLAUDE.md dele.
+
 ## Testar e verificar
 
 ```sh
